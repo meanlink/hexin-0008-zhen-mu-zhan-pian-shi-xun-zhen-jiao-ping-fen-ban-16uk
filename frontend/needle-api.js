@@ -14,5 +14,7 @@ export const needle = {
   },
   slips: () => api('/practice'),
   issue: body => post('/practice', body),
-  verify: (code, ordinal, body) => post('/practice/' + segment(code) + '/' + ordinal + '/verify', body)
+  verify: (code, ordinal, body) => post('/practice/' + segment(code) + '/' + ordinal + '/verify', body),
+  history: (code, ordinal) => api('/practice/' + segment(code) + '/' + ordinal + '/history'),
+  swap: body => post('/practice/swap', body)
 };

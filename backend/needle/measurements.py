@@ -34,5 +34,17 @@ class VerificationInput(BaseModel):
     followup_ordinal: int = Field(ge=1, le=100)
 
 
+class SwapLeg(BaseModel):
+    felt_code: str = Field(max_length=24)
+    ordinal: int = Field(ge=1, le=100)
+    expected_followup_felt: str = Field(max_length=24)
+    expected_followup_ordinal: int = Field(ge=1, le=100)
+
+
+class SwapInput(BaseModel):
+    request_key: str = Field(min_length=8, max_length=64, pattern=r"^[A-Za-z0-9._:-]+$")
+    slips: list[SwapLeg] = Field(min_length=2, max_length=2)
+
+
 def vector(stitch, nominal):
     return [(stitch["pitch_mm"] - nominal) / nominal, stitch["offset_mm"] / nominal, stitch["tension_n"]]

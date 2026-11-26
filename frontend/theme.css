@@ -19,9 +19,9 @@
 .order-slip { display: grid; gap: .6rem; border: 2px solid var(--accent); border-bottom-style: dashed }
 .felt-pick { max-width: 24rem; margin-bottom: .9rem }
 .trace-board canvas { display: block; width: 100%; height: auto; margin-top: .6rem; border-block: 1px dashed var(--accent) }
-.control-line, .verify-line { display: flex; align-items: flex-end; flex-wrap: wrap; gap: .75rem; margin-bottom: 1rem }
-.control-line label, .verify-line label { min-width: 8rem; flex: 1 1 12rem }
-.control-line [data-status], .verify-line [data-status] { flex-basis: 100%; margin: 0 }
+.control-line, .verify-line, .swap-line { display: flex; align-items: flex-end; flex-wrap: wrap; gap: .75rem; margin-bottom: 1rem }
+.control-line label, .verify-line label, .swap-line label { min-width: 8rem; flex: 1 1 12rem }
+.control-line [data-status], .verify-line [data-status], .swap-line [data-status] { flex-basis: 100%; margin: 0 }
 .review-sheet { border: 1px solid var(--line); background: var(--surface); padding: clamp(.78rem, 2vw, 1.35rem) }
 .band { list-style: none; margin: 0 0 1rem; padding: 0; max-width: 50rem }
 .band li { display: grid; grid-template-columns: 3.2rem minmax(0,1fr) 4rem 6.2rem; gap: .5rem; align-items: center; border-bottom: 1px dashed var(--line); padding: .55rem 0 }
@@ -34,6 +34,8 @@
 #slip-tray { display: grid; grid-template-columns: repeat(auto-fit,minmax(min(25rem,100%),1fr)); gap: 1rem }
 .practice-slip { border-left: .4rem solid var(--accent) }
 .practice-slip header { display: flex; justify-content: space-between; gap: .55rem; margin-bottom: .6rem }
+.history { margin: .4rem 0 0; padding-left: 1.1rem; color: var(--muted); font-size: .9em }
+.history li { margin: .15rem 0 }
 @media (max-width: 767px) {
   .workbench { grid-template-columns: minmax(0,1fr) }
   .band li { grid-template-columns: 2.7rem minmax(0,1fr) 3.2rem 5.4rem; gap: .36rem }
